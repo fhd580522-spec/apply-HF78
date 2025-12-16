@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>تقديم اداره سيرفر 𝐇𝐅𝟕 𝐂𝐨𝐦𝐦𝐢𝐧𝐭𝐲</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: url("https://media.discordapp.net/attachments/1420398906889470146/1449988324508041317/02929258-83A0-4191-AF48-0C85D0906C0D.png") no-repeat center center fixed;
+  background-size: cover;
+}
+
+.overlay {
+  background: rgba(0,0,0,0.8);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.box {
+  width: 420px;
+  background: rgba(15,15,15,0.95);
+  border-radius: 15px;
+  padding: 25px;
+  color: #fff;
+  box-shadow: 0 0 25px #000;
+}
+
+h1 {
+  text-align: center;
+  color: #00bfff;
+  margin-bottom: 20px;
+}
+
+input, textarea, select, button {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+
+input, textarea, select {
+  background: #111;
+  color: #fff;
+}
+
+button {
+  background: linear-gradient(45deg,#00bfff,#0047ff);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.status {
+  text-align: center;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+  <div class="box">
+    <h1>تقديم اداره HF7</h1>
+
+    <input id="q1" placeholder="اسمك">
+    <input id="q2" placeholder="عمرك">
+    <input id="q3" placeholder="وش خبرتك">
+    <textarea id="q4" placeholder="ليه نختارك وش المميز فيك"></textarea>
+    <input id="q5" placeholder="كم مدة تفاعلك">
+
+    <select id="q6">
+      <option value="">هل بتادي القسم</option>
+      <option value="نعم">نعم</option>
+      <option value="لا">لا</option>
+    </select>
+
+    <button onclick="sendApply()">إرسال التقديم</button>
+    <div class="status" id="status"></div>
+  </div>
+</div>
+
+<script>
+async function sendApply() {
+  const data = {
+    name: q1.value,
+    age: q2.value,
+    exp: q3.value,
+    why: q4.value,
+    activity: q5.value,
+    section: q6.value
+  };
+
+  if (!data.name || !data.age || !data.section) {
+    status.innerText = "❌ كمل كل البيانات";
+    return;
+  }
+
+  status.innerText = "⏳ جاري الإرسال...";
+
+  try {
+    const res = await fetch("http://fi6.bot-hosting.net:21351/apply", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+
+    if (result.success) {
+      status.innerText = "✅ تم إرسال التقديم";
+    } else {
+      status.innerText = "❌ حدث خطأ أثناء التقديم";
+    }
+
+  } catch {
+    status.innerText = "❌ فشل الاتصال بالبوت";
+  }
+}
+</script>
+
+</body>
+</html>
